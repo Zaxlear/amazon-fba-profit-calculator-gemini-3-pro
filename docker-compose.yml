@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  fba-calculator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fba-profit-calculator:latest
+    container_name: fba-calculator
+    ports:
+      - "8000:8000"
+    volumes:
+      - fba-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/fba_projects.db
+    restart: unless-stopped
+
+volumes:
+  fba-data:
+    driver: local
